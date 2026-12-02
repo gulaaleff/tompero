@@ -42,7 +42,7 @@ export function App() {
   const rota = useRota();
   const sessao = useSessao();
   const local = localStorage.getItem('tompero:local') === '1';
-  const publica = rota.startsWith('/s/') || rota.startsWith('/entrar');
+  const publica = rota.startsWith('/s/') || rota.startsWith('/entrar') || /access_token/.test(rota);
   const precisaEntrar = temNuvem && sessao === null && !local && !publica;
   useEffect(() => { if (precisaEntrar) ir('/entrar'); }, [precisaEntrar]);
   if (temNuvem && sessao === undefined && !publica) return null;

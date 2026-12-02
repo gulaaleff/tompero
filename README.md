@@ -18,9 +18,8 @@ Sem o arquivo `.env.local`, o app funciona em modo local: tudo fica guardado no 
 1. Crie um projeto no Supabase (plano gratuito).
 2. No **SQL Editor**, rode o conteúdo de `supabase/schema.sql`.
 3. Em **Authentication › Sign In / Providers › Email**, deixe o e-mail ativo.
-4. Em **Authentication › Email Templates › Magic Link**, troque o corpo para mostrar o código:
-   `<p>Seu código do Tômpero: <strong>{{ .Token }}</strong></p>`
-5. Em **Authentication › URL Configuration**, coloque o endereço do GitHub Pages em *Site URL*.
+4. O login é pelo link enviado ao e-mail (modelo padrão do Supabase). Se um dia configurar SMTP próprio, inclua `{{ .Token }}` no modelo *Magic link or OTP* para o app aceitar também o código.
+5. Em **Authentication › URL Configuration**, coloque o endereço do GitHub Pages em *Site URL* e em *Redirect URLs* (com `**` no fim).
 6. Copie *Project URL* e a chave pública (*publishable* ou *anon*) para `.env.local` (veja `.env.example`).
 
 ## Publicar no GitHub Pages

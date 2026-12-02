@@ -76,13 +76,12 @@ create policy "fotos do dono" on storage.objects
   with check (bucket_id = 'fotos' and (storage.foldername(name))[1] = auth.uid()::text);
 
 drop policy if exists "capas publicas: dono grava" on storage.objects;
-create policy "capas publicas: dono grava" on storage.objects
-  for insert to authenticated
-  with check (bucket_id = 'publico' and (storage.foldername(name))[1] = auth.uid()::text);
 drop policy if exists "capas publicas: dono apaga" on storage.objects;
-create policy "capas publicas: dono apaga" on storage.objects
-  for delete to authenticated
-  using (bucket_id = 'publico' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "capas publicas do dono" on storage.objects;
+create policy "capas publicas do dono" on storage.objects
+  for all to authenticated
+  using (bucket_id = 'publico' and (storage.foldername(name))[1] = auth.uid()::text)
+  with check (bucket_id = 'publico' and (storage.foldername(name))[1] = auth.uid()::text);
 
 -- 5) Excluir a própria conta (o app apaga as fotos antes de chamar)
 create or replace function public.excluir_minha_conta() returns void
