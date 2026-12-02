@@ -1,0 +1,2045 @@
+[
+{
+"id": "base-feijoada",
+"origem": "base",
+"titulo": "Feijoada",
+"tipo": "Principal",
+"pais": "Brasil",
+"rendimento": 8,
+"tempoMin": 240,
+"tags": [
+"carne"
+],
+"busca": "Feijoada",
+"ingredientes": [
+{
+"nome": "feijão-preto",
+"qtd": 1,
+"unidade": "kg"
+},
+{
+"nome": "carne-seca",
+"qtd": 300,
+"unidade": "g"
+},
+{
+"nome": "costela de porco salgada",
+"qtd": 300,
+"unidade": "g"
+},
+{
+"nome": "linguiça calabresa",
+"qtd": 250,
+"unidade": "g"
+},
+{
+"nome": "paio",
+"qtd": 200,
+"unidade": "g"
+},
+{
+"nome": "bacon",
+"qtd": 150,
+"unidade": "g"
+},
+{
+"nome": "cebolas picadas",
+"qtd": 2,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 6,
+"unidade": "dente"
+},
+{
+"nome": "folhas de louro",
+"qtd": 3,
+"unidade": "un"
+},
+{
+"nome": "óleo",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "pimenta-do-reino",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Na véspera, deixe as carnes salgadas de molho em água fria, trocando a água 3 vezes. Deixe o feijão de molho à parte.",
+"Cozinhe o feijão com o louro em bastante água por cerca de 1 hora.",
+"Afervente as carnes salgadas e junte ao feijão com a linguiça e o paio em rodelas. Cozinhe por mais 1 hora, até tudo ficar macio.",
+"Doure o bacon no óleo, junte cebola e alho e refogue. Misture uma concha de feijão, amasse e devolva à panela.",
+"Acerte o sal e a pimenta e cozinhe mais 15 minutos para engrossar. Sirva com arroz, couve, farofa e laranja."
+]
+},
+{
+"id": "base-moqueca-baiana",
+"origem": "base",
+"titulo": "Moqueca baiana",
+"tipo": "Principal",
+"pais": "Brasil",
+"rendimento": 4,
+"tempoMin": 50,
+"tags": [
+"peixe"
+],
+"busca": "Moqueca",
+"ingredientes": [
+{
+"nome": "peixe firme em postas",
+"qtd": 1,
+"unidade": "kg"
+},
+{
+"nome": "leite de coco",
+"qtd": 400,
+"unidade": "ml"
+},
+{
+"nome": "tomates em rodelas",
+"qtd": 2,
+"unidade": "un"
+},
+{
+"nome": "cebola em rodelas",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "pimentão vermelho em tiras",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "azeite de dendê",
+"qtd": 3,
+"unidade": "cs"
+},
+{
+"nome": "limão",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "coentro",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Tempere o peixe com limão e sal e deixe descansar por 20 minutos.",
+"Numa panela larga, faça camadas de cebola, tomate e pimentão, intercalando com o peixe.",
+"Regue com o leite de coco e o dendê, tampe e cozinhe em fogo médio por 15 minutos.",
+"Finalize com coentro e sirva com arroz e farofa."
+]
+},
+{
+"id": "base-escondidinho-de-carne-seca",
+"origem": "base",
+"titulo": "Escondidinho de carne-seca",
+"tipo": "Principal",
+"pais": "Brasil",
+"rendimento": 6,
+"tempoMin": 90,
+"tags": [
+"carne"
+],
+"busca": "Escondidinho",
+"ingredientes": [
+{
+"nome": "carne-seca dessalgada",
+"qtd": 500,
+"unidade": "g"
+},
+{
+"nome": "mandioca",
+"qtd": 1,
+"unidade": "kg"
+},
+{
+"nome": "leite",
+"qtd": 1,
+"unidade": "xic"
+},
+{
+"nome": "manteiga",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "cebola picada",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 3,
+"unidade": "dente"
+},
+{
+"nome": "queijo coalho ralado",
+"qtd": 150,
+"unidade": "g"
+},
+{
+"nome": "cheiro-verde",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Cozinhe a carne-seca na pressão por 30 minutos e desfie.",
+"Refogue cebola e alho em 1 colher de manteiga, junte a carne e o cheiro-verde.",
+"Cozinhe a mandioca até desmanchar e amasse com leite, a manteiga restante e sal até virar um purê liso.",
+"Num refratário, faça uma camada de purê, a carne e cubra com o restante do purê.",
+"Polvilhe o queijo e leve ao forno a 200 °C por 20 minutos, até dourar."
+]
+},
+{
+"id": "base-galinhada",
+"origem": "base",
+"titulo": "Galinhada",
+"tipo": "Principal",
+"pais": "Brasil",
+"rendimento": 6,
+"tempoMin": 60,
+"tags": [
+"ave"
+],
+"busca": "Galinhada",
+"ingredientes": [
+{
+"nome": "sobrecoxa de frango em pedaços",
+"qtd": 1,
+"unidade": "kg"
+},
+{
+"nome": "arroz",
+"qtd": 2,
+"unidade": "xic"
+},
+{
+"nome": "cebola picada",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 3,
+"unidade": "dente"
+},
+{
+"nome": "tomates picados",
+"qtd": 2,
+"unidade": "un"
+},
+{
+"nome": "açafrão-da-terra",
+"qtd": 1,
+"unidade": "cc"
+},
+{
+"nome": "milho verde",
+"qtd": 1,
+"unidade": "xic"
+},
+{
+"nome": "água quente",
+"qtd": 4,
+"unidade": "xic"
+},
+{
+"nome": "óleo",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "cheiro-verde",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "pimenta-do-reino",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Tempere o frango com sal, pimenta e alho e doure no óleo em panela grande.",
+"Junte cebola e tomate e refogue até desmanchar.",
+"Acrescente o arroz e o açafrão e mexa por 2 minutos.",
+"Cubra com a água quente, tampe e cozinhe em fogo baixo por 20 minutos.",
+"Misture o milho e o cheiro-verde e sirva."
+]
+},
+{
+"id": "base-strogonoff-de-frango",
+"origem": "base",
+"titulo": "Strogonoff de frango",
+"tipo": "Principal",
+"pais": "Brasil",
+"rendimento": 4,
+"tempoMin": 40,
+"tags": [
+"ave"
+],
+"busca": "Strogonoff",
+"ingredientes": [
+{
+"nome": "peito de frango em cubos",
+"qtd": 600,
+"unidade": "g"
+},
+{
+"nome": "cebola picada",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 2,
+"unidade": "dente"
+},
+{
+"nome": "manteiga",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "ketchup",
+"qtd": 3,
+"unidade": "cs"
+},
+{
+"nome": "mostarda",
+"qtd": 1,
+"unidade": "cs"
+},
+{
+"nome": "champignon fatiado",
+"qtd": 200,
+"unidade": "g"
+},
+{
+"nome": "creme de leite",
+"qtd": 1,
+"unidade": "lata"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "pimenta-do-reino",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Tempere o frango com sal e pimenta e doure na manteiga.",
+"Junte cebola e alho e refogue.",
+"Acrescente ketchup, mostarda e champignon e cozinhe por 5 minutos.",
+"Desligue o fogo, misture o creme de leite e sirva com arroz e batata palha."
+]
+},
+{
+"id": "base-picanha-na-brasa",
+"origem": "base",
+"titulo": "Picanha na brasa",
+"tipo": "Principal",
+"pais": "Brasil",
+"rendimento": 6,
+"tempoMin": 40,
+"tags": [
+"carne"
+],
+"busca": "Picanha",
+"ingredientes": [
+{
+"nome": "picanha",
+"qtd": 1.2,
+"unidade": "kg"
+},
+{
+"nome": "sal grosso",
+"qtd": 3,
+"unidade": "cs"
+}
+],
+"passos": [
+"Corte a picanha em bifes grossos, de cerca de 3 dedos, a favor da gordura.",
+"Dobre cada bife em formato de C, espete e salgue com sal grosso.",
+"Asse com a gordura voltada para o fogo até dourar, vire e asse do outro lado até o ponto desejado.",
+"Bata o excesso de sal, fatie e sirva."
+]
+},
+{
+"id": "base-frango-assado-com-batatas",
+"origem": "base",
+"titulo": "Frango assado com batatas",
+"tipo": "Principal",
+"pais": "Brasil",
+"rendimento": 4,
+"tempoMin": 90,
+"tags": [
+"ave"
+],
+"busca": "Roast chicken potatoes",
+"ingredientes": [
+{
+"nome": "coxas e sobrecoxas de frango",
+"qtd": 1.5,
+"unidade": "kg"
+},
+{
+"nome": "batatas",
+"qtd": 800,
+"unidade": "g"
+},
+{
+"nome": "alho",
+"qtd": 4,
+"unidade": "dente"
+},
+{
+"nome": "limão",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "azeite",
+"qtd": 3,
+"unidade": "cs"
+},
+{
+"nome": "páprica doce",
+"qtd": 1,
+"unidade": "cc"
+},
+{
+"nome": "alecrim",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Tempere o frango com alho, limão, páprica, azeite e sal. Deixe marinar por 30 minutos.",
+"Corte as batatas em gomos e espalhe numa assadeira com o frango por cima.",
+"Cubra com papel-alumínio e asse a 200 °C por 40 minutos.",
+"Retire o papel e asse por mais 25 minutos, até dourar."
+]
+},
+{
+"id": "base-bobo-de-camarao",
+"origem": "base",
+"titulo": "Bobó de camarão",
+"tipo": "Principal",
+"pais": "Brasil",
+"rendimento": 6,
+"tempoMin": 60,
+"tags": [
+"peixe"
+],
+"busca": "Bobó de camarão",
+"ingredientes": [
+{
+"nome": "camarão limpo",
+"qtd": 1,
+"unidade": "kg"
+},
+{
+"nome": "mandioca",
+"qtd": 800,
+"unidade": "g"
+},
+{
+"nome": "leite de coco",
+"qtd": 400,
+"unidade": "ml"
+},
+{
+"nome": "tomates picados",
+"qtd": 2,
+"unidade": "un"
+},
+{
+"nome": "cebola picada",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "pimentão picado",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 3,
+"unidade": "dente"
+},
+{
+"nome": "azeite de dendê",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "coentro",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Cozinhe a mandioca até ficar macia e bata no liquidificador com metade do leite de coco.",
+"Tempere o camarão com sal e alho e refogue rapidamente no dendê. Reserve.",
+"Na mesma panela, refogue cebola, pimentão e tomate.",
+"Junte o creme de mandioca e o restante do leite de coco, depois o camarão. Cozinhe por 5 minutos e finalize com coentro."
+]
+},
+{
+"id": "base-arroz-carreteiro",
+"origem": "base",
+"titulo": "Arroz carreteiro",
+"tipo": "Principal",
+"pais": "Brasil",
+"rendimento": 6,
+"tempoMin": 50,
+"tags": [
+"carne"
+],
+"busca": "Arroz carreteiro",
+"ingredientes": [
+{
+"nome": "charque dessalgado em cubos",
+"qtd": 600,
+"unidade": "g"
+},
+{
+"nome": "arroz",
+"qtd": 2,
+"unidade": "xic"
+},
+{
+"nome": "cebola picada",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 3,
+"unidade": "dente"
+},
+{
+"nome": "tomates picados",
+"qtd": 2,
+"unidade": "un"
+},
+{
+"nome": "água quente",
+"qtd": 4,
+"unidade": "xic"
+},
+{
+"nome": "óleo",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "cheiro-verde",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Frite o charque no óleo até dourar bem.",
+"Junte cebola, alho e tomate e refogue.",
+"Acrescente o arroz, mexa e cubra com a água quente.",
+"Cozinhe em fogo baixo até secar e finalize com cheiro-verde."
+]
+},
+{
+"id": "base-baiao-de-dois",
+"origem": "base",
+"titulo": "Baião de dois",
+"tipo": "Principal",
+"pais": "Brasil",
+"rendimento": 6,
+"tempoMin": 60,
+"tags": [
+"carne"
+],
+"busca": "Baião de dois",
+"ingredientes": [
+{
+"nome": "feijão-de-corda cozido",
+"qtd": 2,
+"unidade": "xic"
+},
+{
+"nome": "arroz",
+"qtd": 2,
+"unidade": "xic"
+},
+{
+"nome": "bacon em cubos",
+"qtd": 200,
+"unidade": "g"
+},
+{
+"nome": "linguiça calabresa",
+"qtd": 200,
+"unidade": "g"
+},
+{
+"nome": "queijo coalho em cubos",
+"qtd": 200,
+"unidade": "g"
+},
+{
+"nome": "cebola picada",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 3,
+"unidade": "dente"
+},
+{
+"nome": "caldo do feijão ou água",
+"qtd": 4,
+"unidade": "xic"
+},
+{
+"nome": "coentro",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Frite o bacon e a calabresa até dourar.",
+"Junte cebola e alho e refogue.",
+"Acrescente o arroz, o feijão e o caldo. Cozinhe tampado até o arroz ficar macio.",
+"Misture o queijo coalho e o coentro e sirva em seguida."
+]
+},
+{
+"id": "base-arroz-branco",
+"origem": "base",
+"titulo": "Arroz branco",
+"tipo": "Acompanhamento",
+"pais": "Brasil",
+"rendimento": 4,
+"tempoMin": 25,
+"tags": [
+"vegetariano"
+],
+"busca": "Arroz branco",
+"ingredientes": [
+{
+"nome": "arroz",
+"qtd": 1,
+"unidade": "xic"
+},
+{
+"nome": "água quente",
+"qtd": 2,
+"unidade": "xic"
+},
+{
+"nome": "óleo",
+"qtd": 1,
+"unidade": "cs"
+},
+{
+"nome": "alho",
+"qtd": 1,
+"unidade": "dente"
+},
+{
+"nome": "sal",
+"qtd": 0.5,
+"unidade": "cc"
+}
+],
+"passos": [
+"Refogue o alho no óleo e junte o arroz, mexendo por 1 minuto.",
+"Acrescente a água quente e o sal.",
+"Cozinhe em fogo baixo, com a tampa entreaberta, até secar. Deixe descansar 5 minutos tampado."
+]
+},
+{
+"id": "base-feijao-carioca",
+"origem": "base",
+"titulo": "Feijão carioca",
+"tipo": "Acompanhamento",
+"pais": "Brasil",
+"rendimento": 6,
+"tempoMin": 60,
+"tags": [
+"vegetariano"
+],
+"busca": "Feijão carioca",
+"ingredientes": [
+{
+"nome": "feijão carioca",
+"qtd": 500,
+"unidade": "g"
+},
+{
+"nome": "cebola picada",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 3,
+"unidade": "dente"
+},
+{
+"nome": "folhas de louro",
+"qtd": 2,
+"unidade": "un"
+},
+{
+"nome": "óleo",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Deixe o feijão de molho por 8 horas e descarte a água.",
+"Cozinhe na pressão com água nova e louro por 25 minutos.",
+"Refogue cebola e alho no óleo, junte uma concha do feijão, amasse e devolva à panela.",
+"Acerte o sal e cozinhe mais 10 minutos para engrossar."
+]
+},
+{
+"id": "base-farofa-de-bacon",
+"origem": "base",
+"titulo": "Farofa de bacon",
+"tipo": "Acompanhamento",
+"pais": "Brasil",
+"rendimento": 8,
+"tempoMin": 20,
+"tags": [
+"carne"
+],
+"busca": "Farofa",
+"ingredientes": [
+{
+"nome": "bacon em cubos",
+"qtd": 200,
+"unidade": "g"
+},
+{
+"nome": "farinha de mandioca",
+"qtd": 500,
+"unidade": "g"
+},
+{
+"nome": "cebola picada",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "manteiga",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "cheiro-verde",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Frite o bacon até ficar crocante.",
+"Junte a manteiga e a cebola e refogue até dourar.",
+"Acrescente a farinha aos poucos, mexendo sempre, até ficar torradinha.",
+"Acerte o sal e finalize com cheiro-verde."
+]
+},
+{
+"id": "base-vinagrete",
+"origem": "base",
+"titulo": "Vinagrete",
+"tipo": "Acompanhamento",
+"pais": "Brasil",
+"rendimento": 8,
+"tempoMin": 15,
+"tags": [
+"vegetariano"
+],
+"busca": "Vinagrete molho",
+"ingredientes": [
+{
+"nome": "tomates picados",
+"qtd": 4,
+"unidade": "un"
+},
+{
+"nome": "cebola picada",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "pimentão verde picado",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "vinagre",
+"qtd": 4,
+"unidade": "cs"
+},
+{
+"nome": "azeite",
+"qtd": 4,
+"unidade": "cs"
+},
+{
+"nome": "cheiro-verde",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Misture tomate, cebola e pimentão em uma tigela.",
+"Tempere com vinagre, azeite, sal e cheiro-verde.",
+"Deixe na geladeira por 30 minutos antes de servir."
+]
+},
+{
+"id": "base-couve-refogada",
+"origem": "base",
+"titulo": "Couve refogada",
+"tipo": "Acompanhamento",
+"pais": "Brasil",
+"rendimento": 4,
+"tempoMin": 10,
+"tags": [
+"vegetariano"
+],
+"busca": "Couve refogada",
+"ingredientes": [
+{
+"nome": "couve-manteiga fatiada fina",
+"qtd": 1,
+"unidade": "maco"
+},
+{
+"nome": "alho",
+"qtd": 3,
+"unidade": "dente"
+},
+{
+"nome": "azeite",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Doure o alho no azeite.",
+"Junte a couve e refogue por 2 minutos, só até murchar.",
+"Tempere com sal e sirva na hora."
+]
+},
+{
+"id": "base-pure-de-batata",
+"origem": "base",
+"titulo": "Purê de batata",
+"tipo": "Acompanhamento",
+"pais": "Brasil",
+"rendimento": 4,
+"tempoMin": 30,
+"tags": [
+"vegetariano"
+],
+"busca": "Mashed potatoes",
+"ingredientes": [
+{
+"nome": "batatas",
+"qtd": 1,
+"unidade": "kg"
+},
+{
+"nome": "leite quente",
+"qtd": 1,
+"unidade": "xic"
+},
+{
+"nome": "manteiga",
+"qtd": 3,
+"unidade": "cs"
+},
+{
+"nome": "noz-moscada",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Cozinhe as batatas descascadas em água com sal até ficarem macias.",
+"Escorra e amasse ainda quentes.",
+"Misture a manteiga e o leite aos poucos, mexendo até ficar cremoso. Tempere com sal e noz-moscada."
+]
+},
+{
+"id": "base-salada-de-maionese",
+"origem": "base",
+"titulo": "Salada de maionese",
+"tipo": "Acompanhamento",
+"pais": "Brasil",
+"rendimento": 8,
+"tempoMin": 40,
+"tags": [
+"vegetariano"
+],
+"busca": "Salada de maionese",
+"ingredientes": [
+{
+"nome": "batatas em cubos",
+"qtd": 1,
+"unidade": "kg"
+},
+{
+"nome": "cenouras em cubos",
+"qtd": 2,
+"unidade": "un"
+},
+{
+"nome": "ervilha em conserva",
+"qtd": 1,
+"unidade": "lata"
+},
+{
+"nome": "ovos cozidos",
+"qtd": 4,
+"unidade": "un"
+},
+{
+"nome": "maionese",
+"qtd": 1,
+"unidade": "xic"
+},
+{
+"nome": "cheiro-verde",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Cozinhe batata e cenoura em água com sal até ficarem macias, mas firmes. Escorra e esfrie.",
+"Misture com a ervilha escorrida e os ovos picados.",
+"Envolva com a maionese, acerte o sal e finalize com cheiro-verde. Leve à geladeira."
+]
+},
+{
+"id": "base-pao-de-queijo",
+"origem": "base",
+"titulo": "Pão de queijo",
+"tipo": "Petisco",
+"pais": "Brasil",
+"rendimento": 30,
+"tempoMin": 50,
+"tags": [
+"vegetariano"
+],
+"busca": "Pão de queijo",
+"ingredientes": [
+{
+"nome": "polvilho azedo",
+"qtd": 500,
+"unidade": "g"
+},
+{
+"nome": "leite",
+"qtd": 1,
+"unidade": "xic"
+},
+{
+"nome": "óleo",
+"qtd": 0.5,
+"unidade": "xic"
+},
+{
+"nome": "ovos",
+"qtd": 2,
+"unidade": "un"
+},
+{
+"nome": "queijo meia-cura ralado",
+"qtd": 200,
+"unidade": "g"
+},
+{
+"nome": "sal",
+"qtd": 1,
+"unidade": "cc"
+}
+],
+"passos": [
+"Ferva o leite com o óleo e o sal e escalde o polvilho, mexendo até esfarelar.",
+"Espere amornar, junte os ovos um a um e sove até a massa ficar lisa.",
+"Misture o queijo e faça bolinhas com as mãos untadas.",
+"Asse a 200 °C por 25 a 30 minutos, até dourar."
+]
+},
+{
+"id": "base-caldo-verde",
+"origem": "base",
+"titulo": "Caldo verde",
+"tipo": "Entrada",
+"pais": "Portugal",
+"rendimento": 6,
+"tempoMin": 45,
+"tags": [
+"carne"
+],
+"busca": "Caldo verde",
+"ingredientes": [
+{
+"nome": "batatas",
+"qtd": 1,
+"unidade": "kg"
+},
+{
+"nome": "cebola",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 3,
+"unidade": "dente"
+},
+{
+"nome": "couve fatiada bem fina",
+"qtd": 1,
+"unidade": "maco"
+},
+{
+"nome": "linguiça calabresa em rodelas",
+"qtd": 200,
+"unidade": "g"
+},
+{
+"nome": "água",
+"qtd": 1.5,
+"unidade": "l"
+},
+{
+"nome": "azeite",
+"qtd": 3,
+"unidade": "cs"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Cozinhe batata, cebola e alho na água com sal até ficarem macios e bata até virar um creme.",
+"Doure a linguiça em 1 colher de azeite.",
+"Volte o creme ao fogo, junte a couve e cozinhe por 3 minutos.",
+"Sirva com a linguiça e um fio de azeite."
+]
+},
+{
+"id": "base-bolinho-de-bacalhau",
+"origem": "base",
+"titulo": "Bolinho de bacalhau",
+"tipo": "Petisco",
+"pais": "Portugal",
+"rendimento": 30,
+"tempoMin": 60,
+"tags": [
+"peixe"
+],
+"busca": "Bolinho de bacalhau",
+"ingredientes": [
+{
+"nome": "bacalhau dessalgado",
+"qtd": 400,
+"unidade": "g"
+},
+{
+"nome": "batatas",
+"qtd": 500,
+"unidade": "g"
+},
+{
+"nome": "ovos",
+"qtd": 2,
+"unidade": "un"
+},
+{
+"nome": "cebola ralada",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 2,
+"unidade": "dente"
+},
+{
+"nome": "salsa",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "óleo para fritar",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "pimenta-do-reino",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Cozinhe o bacalhau por 10 minutos e desfie bem fino.",
+"Cozinhe as batatas e amasse.",
+"Misture bacalhau, batata, ovos, cebola, alho, salsa e pimenta.",
+"Modele os bolinhos com duas colheres e frite em óleo quente até dourar."
+]
+},
+{
+"id": "base-guacamole",
+"origem": "base",
+"titulo": "Guacamole",
+"tipo": "Entrada",
+"pais": "México",
+"rendimento": 6,
+"tempoMin": 15,
+"tags": [
+"vegetariano"
+],
+"busca": "Guacamole",
+"ingredientes": [
+{
+"nome": "abacates maduros",
+"qtd": 2,
+"unidade": "un"
+},
+{
+"nome": "tomate sem sementes picado",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "cebola roxa picada",
+"qtd": 0.5,
+"unidade": "un"
+},
+{
+"nome": "limão",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "pimenta dedo-de-moça picada",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "coentro",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Amasse o abacate com um garfo, deixando alguns pedaços.",
+"Misture tomate, cebola, pimenta e coentro.",
+"Tempere com o suco do limão e sal. Sirva com nachos."
+]
+},
+{
+"id": "base-bruschetta-de-tomate",
+"origem": "base",
+"titulo": "Bruschetta de tomate",
+"tipo": "Entrada",
+"pais": "Itália",
+"rendimento": 8,
+"tempoMin": 20,
+"tags": [
+"vegetariano"
+],
+"busca": "Bruschetta",
+"ingredientes": [
+{
+"nome": "baguete",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "tomates picados",
+"qtd": 4,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 2,
+"unidade": "dente"
+},
+{
+"nome": "azeite",
+"qtd": 4,
+"unidade": "cs"
+},
+{
+"nome": "manjericão",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Fatie a baguete e toste no forno até ficar crocante.",
+"Esfregue o alho cortado nas fatias ainda quentes.",
+"Misture tomate, manjericão, azeite e sal e cubra as torradas na hora de servir."
+]
+},
+{
+"id": "base-lasanha-a-bolonhesa",
+"origem": "base",
+"titulo": "Lasanha à bolonhesa",
+"tipo": "Massa",
+"pais": "Itália",
+"rendimento": 8,
+"tempoMin": 100,
+"tags": [
+"carne"
+],
+"busca": "Lasagna",
+"ingredientes": [
+{
+"nome": "massa de lasanha",
+"qtd": 500,
+"unidade": "g"
+},
+{
+"nome": "carne moída",
+"qtd": 500,
+"unidade": "g"
+},
+{
+"nome": "cebola picada",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 2,
+"unidade": "dente"
+},
+{
+"nome": "molho de tomate",
+"qtd": 500,
+"unidade": "ml"
+},
+{
+"nome": "presunto fatiado",
+"qtd": 400,
+"unidade": "g"
+},
+{
+"nome": "mussarela fatiada",
+"qtd": 400,
+"unidade": "g"
+},
+{
+"nome": "queijo parmesão ralado",
+"qtd": 50,
+"unidade": "g"
+},
+{
+"nome": "azeite",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "leite",
+"qtd": 1,
+"unidade": "l",
+"grupo": "Molho branco"
+},
+{
+"nome": "manteiga",
+"qtd": 3,
+"unidade": "cs",
+"grupo": "Molho branco"
+},
+{
+"nome": "farinha de trigo",
+"qtd": 3,
+"unidade": "cs",
+"grupo": "Molho branco"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "noz-moscada",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Refogue cebola e alho no azeite, junte a carne e doure. Acrescente o molho de tomate e cozinhe por 15 minutos.",
+"Para o molho branco, derreta a manteiga, junte a farinha e depois o leite aos poucos, mexendo até engrossar. Tempere com sal e noz-moscada.",
+"Num refratário, alterne massa, molho de carne, presunto, mussarela e molho branco.",
+"Finalize com molho branco e parmesão. Asse coberto a 200 °C por 30 minutos e descoberto por mais 10."
+]
+},
+{
+"id": "base-espaguete-a-carbonara",
+"origem": "base",
+"titulo": "Espaguete à carbonara",
+"tipo": "Massa",
+"pais": "Itália",
+"rendimento": 4,
+"tempoMin": 25,
+"tags": [
+"carne"
+],
+"busca": "Carbonara",
+"ingredientes": [
+{
+"nome": "espaguete",
+"qtd": 400,
+"unidade": "g"
+},
+{
+"nome": "bacon ou pancetta em cubos",
+"qtd": 150,
+"unidade": "g"
+},
+{
+"nome": "ovos",
+"qtd": 3,
+"unidade": "un"
+},
+{
+"nome": "queijo parmesão ralado",
+"qtd": 80,
+"unidade": "g"
+},
+{
+"nome": "pimenta-do-reino",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Cozinhe o espaguete em água com sal até ficar al dente. Reserve 1 xícara da água.",
+"Doure o bacon na frigideira sem óleo.",
+"Bata os ovos com o parmesão e bastante pimenta.",
+"Fora do fogo, misture a massa ao bacon e depois aos ovos, mexendo rápido. Se secar, use a água do cozimento."
+]
+},
+{
+"id": "base-macarrao-alho-e-oleo",
+"origem": "base",
+"titulo": "Macarrão alho e óleo",
+"tipo": "Massa",
+"pais": "Itália",
+"rendimento": 4,
+"tempoMin": 20,
+"tags": [
+"vegetariano"
+],
+"busca": "Aglio e olio",
+"ingredientes": [
+{
+"nome": "espaguete",
+"qtd": 400,
+"unidade": "g"
+},
+{
+"nome": "alho fatiado",
+"qtd": 6,
+"unidade": "dente"
+},
+{
+"nome": "azeite",
+"qtd": 0.5,
+"unidade": "xic"
+},
+{
+"nome": "pimenta calabresa",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "salsa",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Cozinhe o espaguete em água com sal até ficar al dente.",
+"Aqueça o azeite em fogo baixo e doure o alho levemente com a pimenta calabresa.",
+"Misture a massa escorrida ao azeite e finalize com salsa."
+]
+},
+{
+"id": "base-pudim-de-leite",
+"origem": "base",
+"titulo": "Pudim de leite",
+"tipo": "Sobremesa",
+"pais": "Brasil",
+"rendimento": 10,
+"tempoMin": 90,
+"tags": [
+"vegetariano"
+],
+"busca": "Pudim de leite",
+"ingredientes": [
+{
+"nome": "leite condensado",
+"qtd": 1,
+"unidade": "lata"
+},
+{
+"nome": "leite",
+"qtd": 2,
+"unidade": "xic"
+},
+{
+"nome": "ovos",
+"qtd": 3,
+"unidade": "un"
+},
+{
+"nome": "açúcar",
+"qtd": 1,
+"unidade": "xic",
+"grupo": "Calda"
+}
+],
+"passos": [
+"Derreta o açúcar em fogo baixo até virar caramelo e espalhe numa forma de furo central.",
+"Bata leite condensado, leite e ovos no liquidificador.",
+"Despeje na forma, cubra com papel-alumínio e asse em banho-maria a 180 °C por cerca de 1 hora.",
+"Espere esfriar, leve à geladeira por 4 horas e desenforme."
+]
+},
+{
+"id": "base-brigadeiro",
+"origem": "base",
+"titulo": "Brigadeiro",
+"tipo": "Sobremesa",
+"pais": "Brasil",
+"rendimento": 25,
+"tempoMin": 30,
+"tags": [
+"vegetariano"
+],
+"busca": "Brigadeiro",
+"ingredientes": [
+{
+"nome": "leite condensado",
+"qtd": 1,
+"unidade": "lata"
+},
+{
+"nome": "chocolate em pó",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "manteiga",
+"qtd": 1,
+"unidade": "cs"
+},
+{
+"nome": "chocolate granulado",
+"qtd": 100,
+"unidade": "g"
+}
+],
+"passos": [
+"Leve leite condensado, chocolate em pó e manteiga ao fogo baixo, mexendo sempre.",
+"Cozinhe até a massa desgrudar do fundo da panela.",
+"Espere esfriar, enrole bolinhas com as mãos untadas e passe no granulado."
+]
+},
+{
+"id": "base-mousse-de-maracuja",
+"origem": "base",
+"titulo": "Mousse de maracujá",
+"tipo": "Sobremesa",
+"pais": "Brasil",
+"rendimento": 8,
+"tempoMin": 15,
+"tags": [
+"vegetariano"
+],
+"busca": "Mousse de maracujá",
+"ingredientes": [
+{
+"nome": "leite condensado",
+"qtd": 1,
+"unidade": "lata"
+},
+{
+"nome": "creme de leite",
+"qtd": 1,
+"unidade": "lata"
+},
+{
+"nome": "suco de maracujá concentrado",
+"qtd": 1,
+"unidade": "xic"
+}
+],
+"passos": [
+"Bata tudo no liquidificador por 3 minutos.",
+"Distribua em taças e leve à geladeira por pelo menos 3 horas."
+]
+},
+{
+"id": "base-bolo-de-cenoura-com-cobertura-de-chocolate",
+"origem": "base",
+"titulo": "Bolo de cenoura com cobertura de chocolate",
+"tipo": "Sobremesa",
+"pais": "Brasil",
+"rendimento": 12,
+"tempoMin": 60,
+"tags": [
+"vegetariano"
+],
+"busca": "Bolo de cenoura",
+"ingredientes": [
+{
+"nome": "cenouras médias",
+"qtd": 3,
+"unidade": "un"
+},
+{
+"nome": "ovos",
+"qtd": 3,
+"unidade": "un"
+},
+{
+"nome": "óleo",
+"qtd": 1,
+"unidade": "xic"
+},
+{
+"nome": "açúcar",
+"qtd": 2,
+"unidade": "xic"
+},
+{
+"nome": "farinha de trigo",
+"qtd": 2.5,
+"unidade": "xic"
+},
+{
+"nome": "fermento em pó",
+"qtd": 1,
+"unidade": "cs"
+},
+{
+"nome": "leite condensado",
+"qtd": 1,
+"unidade": "lata",
+"grupo": "Cobertura"
+},
+{
+"nome": "chocolate em pó",
+"qtd": 3,
+"unidade": "cs",
+"grupo": "Cobertura"
+},
+{
+"nome": "manteiga",
+"qtd": 1,
+"unidade": "cs",
+"grupo": "Cobertura"
+}
+],
+"passos": [
+"Bata no liquidificador a cenoura em pedaços, os ovos e o óleo.",
+"Numa tigela, misture com o açúcar e a farinha e por último o fermento.",
+"Asse em forma untada a 180 °C por cerca de 40 minutos.",
+"Para a cobertura, cozinhe os ingredientes em fogo baixo até engrossar e espalhe sobre o bolo."
+]
+},
+{
+"id": "base-tapioca-de-queijo",
+"origem": "base",
+"titulo": "Tapioca de queijo",
+"tipo": "Café da manhã",
+"pais": "Brasil",
+"rendimento": 2,
+"tempoMin": 10,
+"tags": [
+"vegetariano"
+],
+"busca": "Tapioca",
+"ingredientes": [
+{
+"nome": "goma de tapioca hidratada",
+"qtd": 1,
+"unidade": "xic"
+},
+{
+"nome": "queijo coalho ralado",
+"qtd": 100,
+"unidade": "g"
+},
+{
+"nome": "manteiga",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Aqueça uma frigideira antiaderente sem óleo.",
+"Peneire a goma cobrindo todo o fundo e espere firmar, cerca de 1 minuto.",
+"Recheie com o queijo, dobre ao meio e passe manteiga por cima."
+]
+},
+{
+"id": "base-panqueca-americana",
+"origem": "base",
+"titulo": "Panqueca americana",
+"tipo": "Café da manhã",
+"pais": "Estados Unidos",
+"rendimento": 4,
+"tempoMin": 20,
+"tags": [
+"vegetariano"
+],
+"busca": "Pancakes",
+"ingredientes": [
+{
+"nome": "farinha de trigo",
+"qtd": 1.5,
+"unidade": "xic"
+},
+{
+"nome": "leite",
+"qtd": 1.25,
+"unidade": "xic"
+},
+{
+"nome": "ovo",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "açúcar",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "fermento em pó",
+"qtd": 1,
+"unidade": "cs"
+},
+{
+"nome": "manteiga derretida",
+"qtd": 3,
+"unidade": "cs"
+},
+{
+"nome": "sal",
+"qtd": 1,
+"unidade": "pitada"
+}
+],
+"passos": [
+"Misture os ingredientes secos numa tigela.",
+"Junte o leite, o ovo e a manteiga e mexa só até incorporar.",
+"Despeje porções na frigideira untada e quente. Vire quando surgirem bolhas.",
+"Sirva com mel ou frutas."
+]
+},
+{
+"id": "base-yakisoba",
+"origem": "base",
+"titulo": "Yakisoba",
+"tipo": "Principal",
+"pais": "Japão",
+"rendimento": 4,
+"tempoMin": 40,
+"tags": [
+"carne"
+],
+"busca": "Yakisoba",
+"ingredientes": [
+{
+"nome": "macarrão para yakisoba",
+"qtd": 400,
+"unidade": "g"
+},
+{
+"nome": "alcatra em tiras",
+"qtd": 300,
+"unidade": "g"
+},
+{
+"nome": "cenoura em tiras",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "repolho fatiado",
+"qtd": 2,
+"unidade": "xic"
+},
+{
+"nome": "cebola em pétalas",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "brócolis em floretes",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "shoyu",
+"qtd": 6,
+"unidade": "cs"
+},
+{
+"nome": "amido de milho",
+"qtd": 1,
+"unidade": "cs"
+},
+{
+"nome": "água",
+"qtd": 1,
+"unidade": "xic"
+},
+{
+"nome": "óleo",
+"qtd": 2,
+"unidade": "cs"
+}
+],
+"passos": [
+"Cozinhe o macarrão e escorra.",
+"Doure a carne no óleo em fogo alto e reserve.",
+"Na mesma panela, salteie os legumes por 3 minutos, mantendo-os crocantes.",
+"Dissolva o amido na água com o shoyu, junte aos legumes e deixe engrossar. Misture a carne e o macarrão."
+]
+},
+{
+"id": "base-frango-ao-curry",
+"origem": "base",
+"titulo": "Frango ao curry",
+"tipo": "Principal",
+"pais": "Índia",
+"rendimento": 4,
+"tempoMin": 40,
+"tags": [
+"ave"
+],
+"busca": "Chicken curry",
+"ingredientes": [
+{
+"nome": "peito de frango em cubos",
+"qtd": 700,
+"unidade": "g"
+},
+{
+"nome": "cebola picada",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 3,
+"unidade": "dente"
+},
+{
+"nome": "gengibre ralado",
+"qtd": 1,
+"unidade": "cs"
+},
+{
+"nome": "curry em pó",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "leite de coco",
+"qtd": 400,
+"unidade": "ml"
+},
+{
+"nome": "tomates picados",
+"qtd": 2,
+"unidade": "un"
+},
+{
+"nome": "óleo",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "coentro",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Doure o frango no óleo e reserve.",
+"Refogue cebola, alho e gengibre, junte o curry e mexa por 1 minuto.",
+"Acrescente tomate e leite de coco e cozinhe por 10 minutos.",
+"Volte o frango, cozinhe mais 10 minutos e finalize com coentro. Sirva com arroz."
+]
+},
+{
+"id": "base-ratatouille",
+"origem": "base",
+"titulo": "Ratatouille",
+"tipo": "Principal",
+"pais": "França",
+"rendimento": 6,
+"tempoMin": 60,
+"tags": [
+"vegetariano"
+],
+"busca": "Ratatouille",
+"ingredientes": [
+{
+"nome": "berinjela",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "abobrinhas",
+"qtd": 2,
+"unidade": "un"
+},
+{
+"nome": "pimentão vermelho",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "pimentão amarelo",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "cebola",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "tomates",
+"qtd": 4,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 3,
+"unidade": "dente"
+},
+{
+"nome": "azeite",
+"qtd": 4,
+"unidade": "cs"
+},
+{
+"nome": "tomilho",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "manjericão",
+"qtd": null,
+"unidade": "agosto"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Corte todos os legumes em cubos médios.",
+"Refogue cebola e alho no azeite, junte pimentões e cozinhe por 5 minutos.",
+"Acrescente berinjela e abobrinha e depois o tomate e o tomilho.",
+"Cozinhe tampado em fogo baixo por 30 minutos. Finalize com manjericão."
+]
+},
+{
+"id": "base-chili-com-carne",
+"origem": "base",
+"titulo": "Chili com carne",
+"tipo": "Principal",
+"pais": "México",
+"rendimento": 6,
+"tempoMin": 60,
+"tags": [
+"carne"
+],
+"busca": "Chili con carne",
+"ingredientes": [
+{
+"nome": "carne moída",
+"qtd": 500,
+"unidade": "g"
+},
+{
+"nome": "feijão-vermelho cozido",
+"qtd": 2,
+"unidade": "xic"
+},
+{
+"nome": "cebola picada",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "alho",
+"qtd": 3,
+"unidade": "dente"
+},
+{
+"nome": "tomate pelado",
+"qtd": 400,
+"unidade": "ml"
+},
+{
+"nome": "cominho",
+"qtd": 1,
+"unidade": "cs"
+},
+{
+"nome": "páprica",
+"qtd": 1,
+"unidade": "cs"
+},
+{
+"nome": "pimenta dedo-de-moça",
+"qtd": 1,
+"unidade": "un"
+},
+{
+"nome": "óleo",
+"qtd": 2,
+"unidade": "cs"
+},
+{
+"nome": "sal",
+"qtd": null,
+"unidade": "agosto"
+}
+],
+"passos": [
+"Doure a carne no óleo e junte cebola e alho.",
+"Acrescente cominho, páprica e pimenta e mexa por 1 minuto.",
+"Junte o tomate e o feijão e cozinhe em fogo baixo por 30 minutos.",
+"Acerte o sal e sirva com arroz ou tortilhas."
+]
+}
+]
