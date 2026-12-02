@@ -74,9 +74,18 @@ export async function buscarMealDB(q: string, tipo?: string, pais?: string): Pro
   } else if (pais && areaEn(pais)) url = `${API}/filter.php?a=${areaEn(pais)}`;
   else if (tipo && CHIP_MEALDB_CAT[tipo]) url = `${API}/filter.php?c=${CHIP_MEALDB_CAT[tipo]}`;
   else return [];
-  const r = await fetch(url);
-  const j = await r.json();
-  const meals = (j?.meals ?? []) as any[];
+  const buscar = async (u: string) => ((await (await fetch(u)).json())?.meals ?? []) as any[];
+  let meals = await buscar(url);
+  if (!meals.length && q) {
+    // TheMealDB procura a frase inteira no nome; sem resultado, tenta cada palavra (as mais longas primeiro)
+    const en = semAcento(await traduzir(q, 'pt-BR', 'en')).toLowerCase();
+    const palavras = [...new Set(en.split(/[^a-z]+/).filter((w) => w.length > 3))].sort((a, b) => b.length - a.length);
+    const vistos = new Set<string>();
+    for (const w of palavras) {
+      for (const m of await buscar(`${API}/search.php?s=${encodeURIComponent(w)}`)) if (!vistos.has(m.idMeal)) { vistos.add(m.idMeal); meals.push(m); }
+      if (meals.length >= 12) break;
+    }
+  }
   const jaTem = new Set((await db.repo.toArray()).map((x) => x.idOrigem));
   return meals.filter((m) => !jaTem.has(m.idMeal)).slice(0, 24).map((m) => ({ id: 'mealdb-' + m.idMeal, titulo: m.strMeal, foto: m.strMealThumb ? m.strMealThumb + '/medium' : undefined, pais: m.strArea ? areaPt(m.strArea) : pais }));
 }
