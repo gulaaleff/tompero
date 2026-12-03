@@ -17,6 +17,7 @@ import { Ajustes } from './screens/Ajustes';
 import { Cozinhar } from './screens/Cozinhar';
 import { Compartilhado } from './screens/Compartilhado';
 import { Privacidade } from './screens/Privacidade';
+import { NovaSenha } from './screens/NovaSenha';
 
 function Tela({ rota }: { rota: string }) {
   const p = rota.split('?')[0].split('/').filter(Boolean).map(decodeURIComponent);
@@ -36,6 +37,7 @@ function Tela({ rota }: { rota: string }) {
     case 'ajustes': return <Ajustes />;
     case 's': return <Compartilhado code={p[1]} />;
     case 'privacidade': return <Privacidade />;
+    case 'nova-senha': return <NovaSenha />;
     default: return <Bancada />;
   }
 }
@@ -44,7 +46,7 @@ export function App() {
   const rota = useRota();
   const sessao = useSessao();
   const local = localStorage.getItem('tompero:local') === '1';
-  const publica = rota.startsWith('/s/') || rota.startsWith('/entrar') || rota.startsWith('/privacidade') || /access_token/.test(rota);
+  const publica = rota.startsWith('/s/') || rota.startsWith('/entrar') || rota.startsWith('/privacidade') || rota.startsWith('/nova-senha') || /access_token/.test(rota);
   const precisaEntrar = temNuvem && sessao === null && !local && !publica;
   useEffect(() => { if (precisaEntrar) ir('/entrar'); }, [precisaEntrar]);
   if (temNuvem && sessao === undefined && !publica) return null;

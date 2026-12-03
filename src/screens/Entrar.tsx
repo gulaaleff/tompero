@@ -4,6 +4,9 @@ import { sb, temNuvem } from '../lib/supabase';
 import { ir } from '../lib/hooks';
 import { problemaSenha, traduzirErroAuth, VERSAO_PRIVACIDADE } from '../lib/senha';
 
+/** Endereço do app sem a parte depois do # (usado nos links enviados por e-mail). */
+export function enderecoApp() { return location.origin + location.pathname; }
+
 export function usarSemConta() { localStorage.setItem('tompero:local', '1'); }
 
 export function CampoSenha({ rotulo, valor, onInput, novo = false }: { rotulo: string; valor: string; onInput: (v: string) => void; novo?: boolean }) {
@@ -27,6 +30,20 @@ export function Entrar() {
   const [info, setInfo] = useState('');
   const [ocupado, setOcupado] = useState(false);
   const [esqueci, setEsqueci] = useState(false);
+  const [enviado, setEnviado] = useState('');
+
+  async function recuperar() {
+    setErro(''); setInfo('');
+    if (!sb) return;
+    const alvo = email.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(alvo)) { setErro('Digite o e-mail da conta acima.'); return; }
+    setOcupado(true);
+    const { error } = await sb.auth.resetPasswordForEmail(alvo, { redirectTo: enderecoApp() });
+    setOcupado(false);
+    if (error) { setErro(traduzirErroAuth(error.message)); return; }
+    localStorage.setItem('tompero:ultimoEmail', alvo);
+    setEnviado(alvo);
+  }
 
   async function enviar(e: Event) {
     e.preventDefault(); setErro(''); setInfo('');
@@ -40,10 +57,10 @@ export function Entrar() {
     localStorage.setItem('tompero:ultimoEmail', email.trim());
     if (modo === 'criar') {
       if (nome.trim()) localStorage.setItem('tompero:nomePendente', nome.trim());
-      const { data, error } = await sb.auth.signUp({ email: email.trim(), password: senha, options: { data: { nome: nome.trim(), consentimento: { em: new Date().toISOString(), versao: VERSAO_PRIVACIDADE } } } });
+      const { data, error } = await sb.auth.signUp({ email: email.trim(), password: senha, options: { emailRedirectTo: enderecoApp(), data: { nome: nome.trim(), consentimento: { em: new Date().toISOString(), versao: VERSAO_PRIVACIDADE } } } });
       setOcupado(false);
       if (error) { setErro(traduzirErroAuth(error.message)); return; }
-      if (!data.session) { setInfo('Conta criada, mas o projeto ainda exige confirmação por e-mail. Avise o responsável pelo app para liberar o acesso.'); return; }
+      if (!data.session) { setInfo(`Conta criada. Enviamos um link de confirmação para ${email.trim()}. Abra o e-mail neste aparelho para entrar. Se não chegar em alguns minutos, olhe o spam.`); return; }
     } else {
       const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password: senha });
       setOcupado(false);
@@ -74,8 +91,12 @@ export function Entrar() {
         </label>
       </>}
       <button class="btn" disabled={ocupado}>{ocupado ? 'Aguarde…' : modo === 'criar' ? 'Criar conta' : 'Entrar'}</button>
-      {modo === 'entrar' && <button type="button" class="btn txt" onClick={() => setEsqueci(!esqueci)}>Esqueci a senha</button>}
-      {esqueci && modo === 'entrar' && <p class="peq mudo" style={{ margin: 0 }}>Se você estiver conectado em outro aparelho, troque a senha em Perfil. Se não, fale com o responsável pelo app para redefinir.</p>}
+      {modo === 'entrar' && <button type="button" class="btn txt" onClick={() => { setEsqueci(!esqueci); setEnviado(''); }}>Esqueci a senha</button>}
+      {esqueci && modo === 'entrar' && !enviado && <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <p class="peq mudo" style={{ margin: 0 }}>Enviamos um link para o e-mail digitado acima. Pelo link você cria uma senha nova.</p>
+        <button type="button" class="btn ghost" disabled={ocupado} onClick={recuperar}>Enviar link de nova senha</button>
+      </div>}
+      {esqueci && enviado && <p class="aviso" role="status" style={{ margin: 0 }}>Se existir uma conta com {enviado}, o link já está a caminho. Ele vale por 1 hora. Se não aparecer, olhe o spam.</p>}
       <p class="peq mudo" style={{ margin: 0 }}>Você entra uma vez em cada aparelho; depois o Tômpero lembra de você.</p>
     </form>}
     {erro && <p class="aviso" role="alert" style={{ margin: 0 }}>{erro}</p>}

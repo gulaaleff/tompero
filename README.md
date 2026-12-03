@@ -31,7 +31,7 @@ The interface is in Brazilian Portuguese.
 | **Events** | Plan the menu for a gathering and get one combined shopping list. |
 | **Shopping list** | Grouped by store section, with checked items and an "already have it" option. |
 | **Sharing** | Send a recipe or list as WhatsApp-ready text, or as a read-only link that opens without an account. |
-| **Account** | Sign in with your email (no password) and see the same notebook on any device. |
+| **Account** | Email and password account, created once and used on every device. Includes password reset by email, password change, data export and account deletion. |
 
 ## How servings are calculated
 
@@ -62,6 +62,8 @@ Recipes without your own photo show a sample from [Wikimedia Commons](https://co
 
 ## Privacy
 
+- Passwords must have at least 8 characters with letters and numbers. They are stored hashed by Supabase Auth and never by the app.
+- Creating an account requires accepting the privacy notice (in Portuguese, under Profile and at `#/privacidade`). The date and version of the acceptance are saved with the account.
 - Each account can only see its own data (row-level security in the database).
 - Shared links are read-only and can be turned off in your profile.
 - No tracking or analytics.
@@ -99,10 +101,12 @@ Every push to `main` runs the tests, builds the app and publishes it to GitHub P
 
 1. Create a Supabase project and run `supabase/schema.sql` in the SQL Editor.
 2. Under *Authentication › URL Configuration*, set the site address as *Site URL* and add it to *Redirect URLs* (ending in `**`).
-3. On GitHub, under *Settings › Pages*, set the source to *GitHub Actions*.
-4. If using a different Supabase project, add the `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` variables under *Settings › Secrets and variables › Actions › Variables*.
+3. Under *Authentication › Sign In / Providers › Email*, set the minimum password length to 8 and the requirement to *Letters and digits*.
+4. Under *Authentication › Emails › SMTP Settings*, connect an SMTP provider. Supabase's built-in sender only delivers to the project's team, so account confirmation and password reset need it.
+5. On GitHub, under *Settings › Pages*, set the source to *GitHub Actions*.
+6. If using a different Supabase project, add the `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` variables under *Settings › Secrets and variables › Actions › Variables*.
 
-Sign-in uses the magic link Supabase emails to the user. With a custom SMTP server you can add `{{ .Token }}` to the *Magic link or OTP* template, and the app will also accept the one-time code.
+Accounts use email and password. Supabase sends two emails through the SMTP provider: the sign-up confirmation (if *Confirm email* is on) and the password reset link, which opens the app on the *Create a new password* screen.
 
 ## Project structure
 

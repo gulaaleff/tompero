@@ -11,9 +11,16 @@ registerSW({ immediate: true });
 navigator.storage?.persist?.().catch(() => {});
 db.open().then(() => iniciarSync());
 
-// Volta do link de acesso: aplica o nome informado e limpa o endereço
+// Volta dos links enviados por e-mail (confirmação de cadastro e nova senha): aplica o nome informado e limpa o endereço
 if (sb) {
   sb.auth.onAuthStateChange(async (ev, s) => {
+    if (ev === 'PASSWORD_RECOVERY') {
+      // Veio do link "Esqueci a senha": leva direto para criar a senha nova
+      localStorage.removeItem('tompero:local');
+      history.replaceState(null, '', location.pathname + '#/nova-senha');
+      dispatchEvent(new HashChangeEvent('hashchange'));
+      return;
+    }
     if (ev === 'SIGNED_IN' && s) {
       localStorage.removeItem('tompero:local');
       if (/access_token|error_description/.test(location.hash)) history.replaceState(null, '', location.pathname + '#/');

@@ -20,6 +20,7 @@ export function Privacidade() {
     <S t="Onde ficam e com quem são compartilhados">
       <ul style={{ margin: 0, paddingLeft: 18 }}>
         <li><strong>Supabase</strong> (login, banco de dados e fotos), que atua como operador e guarda os dados em servidores nos Estados Unidos (transferência internacional, art. 33).</li>
+        <li><strong>Serviço de envio de e-mail</strong>, que recebe apenas o seu endereço para entregar os e-mails de confirmação de cadastro e de nova senha. O Tômpero não manda propaganda.</li>
         <li><strong>No seu aparelho</strong>, uma cópia para o app funcionar sem internet.</li>
         <li>Para buscar e traduzir receitas, o app consulta TheMealDB, MyMemory e Wikimedia Commons enviando apenas o termo da busca ou o texto da receita, nunca dados pessoais.</li>
         <li><strong>Links compartilhados:</strong> quem tiver o link vê apenas aquela receita ou lista. Você pode desativar o link a qualquer momento no Perfil.</li>
