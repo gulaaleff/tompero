@@ -112,6 +112,14 @@ function plural1(p: string) {
   return p;
 }
 const PREP = new Set(['de', 'em', 'para', 'sem', 'com', 'a', 'ao', 'do', 'da', 'dos', 'das', 'e', 'ou']);
+export function singularizar(nome: string) {
+  const [p, ...resto] = nome.split(' ');
+  let w = p;
+  if (/ões$/.test(w)) w = w.replace(/ões$/, 'ão');
+  else if (/[aeo]s$/.test(w) && w.length > 3) w = w.slice(0, -1);
+  return [w, ...resto].join(' ');
+}
+
 export function pluralizar(nome: string) {
   const ws = nome.split(' ');
   const out: string[] = [];
@@ -125,7 +133,7 @@ export function fmtIngrediente(i: Ingrediente) {
   if (i.unidade === 'pitada') return `1 pitada de ${i.nome}`;
   const q = fmtQtd(i.qtd, i.unidade);
   const u = nomeUnidade(i.unidade, i.qtd);
-  if (i.unidade === 'un') return `${q} ${i.qtd > 1 ? pluralizar(i.nome) : i.nome}`;
+  if (i.unidade === 'un') return `${q} ${i.qtd > 1 ? pluralizar(i.nome) : singularizar(i.nome)}`;
   return `${q} ${u} de ${i.nome}`;
 }
 

@@ -82,6 +82,7 @@ describe('texto', () => {
     expect(fmtIngrediente({ nome: 'azeite de dendê', qtd: 3, unidade: 'cs' })).toBe('3 colheres (sopa) de azeite de dendê');
     expect(fmtIngrediente({ nome: 'tomates', qtd: 2, unidade: 'un' })).toBe('2 tomates');
     expect(fmtIngrediente({ nome: 'limão', qtd: 3, unidade: 'un' })).toBe('3 limões');
+    expect(fmtIngrediente({ nome: 'cenouras', qtd: 1, unidade: 'un' })).toBe('1 cenoura');
     expect(fmtIngrediente({ nome: 'pimentão vermelho em tiras', qtd: 3, unidade: 'un' })).toBe('3 pimentões vermelhos em tiras');
     expect(fmtIngrediente({ nome: 'cebola em rodelas', qtd: 3, unidade: 'un' })).toBe('3 cebolas em rodelas');
   });
