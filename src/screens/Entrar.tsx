@@ -1,76 +1,86 @@
-import { useEffect, useState } from 'preact/hooks';
-import { Logo, Marca, Icone } from '../components/Icone';
+import { useState } from 'preact/hooks';
+import { Logo, Marca } from '../components/Icone';
 import { sb, temNuvem } from '../lib/supabase';
 import { ir } from '../lib/hooks';
+import { problemaSenha, traduzirErroAuth, VERSAO_PRIVACIDADE } from '../lib/senha';
 
 export function usarSemConta() { localStorage.setItem('tompero:local', '1'); }
 
-const REMETENTE = 'noreply@mail.app.supabase.io';
+export function CampoSenha({ rotulo, valor, onInput, novo = false }: { rotulo: string; valor: string; onInput: (v: string) => void; novo?: boolean }) {
+  const [ver, setVer] = useState(false);
+  return <label class="campo"><span>{rotulo}</span>
+    <div style={{ display: 'flex', gap: 8 }}>
+      <input type={ver ? 'text' : 'password'} required minLength={novo ? 8 : undefined} autoComplete={novo ? 'new-password' : 'current-password'} value={valor} onInput={(e) => onInput((e.target as HTMLInputElement).value)} style={{ flex: 1 }} />
+      <button type="button" class="btn pequeno ghost" style={{ minHeight: 48 }} aria-pressed={ver} onClick={() => setVer(!ver)}>{ver ? 'Ocultar' : 'Mostrar'}</button>
+    </div>
+  </label>;
+}
 
 export function Entrar() {
-  const [etapa, setEtapa] = useState<1 | 2>(1);
+  const [modo, setModo] = useState<'entrar' | 'criar'>(localStorage.getItem('tompero:ultimoEmail') ? 'entrar' : 'criar');
   const [email, setEmail] = useState(localStorage.getItem('tompero:ultimoEmail') ?? '');
+  const [senha, setSenha] = useState('');
+  const [senha2, setSenha2] = useState('');
   const [nome, setNome] = useState('');
+  const [aceite, setAceite] = useState(false);
   const [erro, setErro] = useState('');
+  const [info, setInfo] = useState('');
   const [ocupado, setOcupado] = useState(false);
-  const [espera, setEspera] = useState(0);
-  useEffect(() => { if (espera <= 0) return; const t = setTimeout(() => setEspera(espera - 1), 1000); return () => clearTimeout(t); }, [espera]);
+  const [esqueci, setEsqueci] = useState(false);
 
-  async function enviar(e?: Event) {
-    e?.preventDefault(); setErro('');
+  async function enviar(e: Event) {
+    e.preventDefault(); setErro(''); setInfo('');
     if (!sb) return;
+    if (modo === 'criar') {
+      const p = problemaSenha(senha); if (p) { setErro(p); return; }
+      if (senha !== senha2) { setErro('As senhas não conferem.'); return; }
+      if (!aceite) { setErro('Para criar a conta, leia e aceite o aviso de privacidade.'); return; }
+    }
     setOcupado(true);
-    if (nome.trim()) localStorage.setItem('tompero:nomePendente', nome.trim());
     localStorage.setItem('tompero:ultimoEmail', email.trim());
-    const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } });
-    setOcupado(false);
-    if (error) {
-      const m = error.message.toLowerCase();
-      setErro(m.includes('rate') || m.includes('limit') || error.status === 429
-        ? 'Limite de envios atingido. Espere alguns minutos antes de pedir outro link.'
-        : m.includes('not authorized') || m.includes('not allowed')
-          ? 'Este e-mail ainda não está liberado para receber o link de acesso.'
-          : 'Não foi possível enviar o link. Confira o e-mail digitado.');
-    } else { setEtapa(2); setEspera(60); }
+    if (modo === 'criar') {
+      if (nome.trim()) localStorage.setItem('tompero:nomePendente', nome.trim());
+      const { data, error } = await sb.auth.signUp({ email: email.trim(), password: senha, options: { data: { nome: nome.trim(), consentimento: { em: new Date().toISOString(), versao: VERSAO_PRIVACIDADE } } } });
+      setOcupado(false);
+      if (error) { setErro(traduzirErroAuth(error.message)); return; }
+      if (!data.session) { setInfo('Conta criada, mas o projeto ainda exige confirmação por e-mail. Avise o responsável pelo app para liberar o acesso.'); return; }
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password: senha });
+      setOcupado(false);
+      if (error) { setErro(traduzirErroAuth(error.message)); return; }
+    }
+    localStorage.removeItem('tompero:local');
+    ir('/');
   }
 
+  const aba = (m: 'entrar' | 'criar', t: string) => <button type="button" aria-pressed={modo === m} onClick={() => { setModo(m); setErro(''); setInfo(''); }} style={{ flex: 1, minHeight: 40, border: 0, borderRadius: 10, fontWeight: 600, cursor: 'pointer', background: modo === m ? '#fff' : 'transparent', color: modo === m ? 'var(--txt)' : 'var(--mudo)', boxShadow: modo === m ? '0 1px 2px rgba(30,27,24,.12)' : 'none' }}>{t}</button>;
+
   return <main class="tela sem-nav" style={{ gap: 18 }}>
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '40px 0 8px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '32px 0 4px' }}>
       <Logo s={80} /><Marca tam={40} /><p class="mudo" style={{ margin: 0 }}>Falta tompero? Aqui não.</p>
     </div>
     {!temNuvem && <div class="aviso">A conta na nuvem ainda não foi configurada. Você pode usar o app normalmente; os dados ficam só neste aparelho.</div>}
-
-    {temNuvem && etapa === 1 && <form class="card pad" style={{ display: 'flex', flexDirection: 'column', gap: 14 }} onSubmit={enviar}>
-      <h2 style={{ fontSize: 18 }}>Entrar no Tômpero</h2>
+    {temNuvem && <form class="card pad" style={{ display: 'flex', flexDirection: 'column', gap: 14 }} onSubmit={enviar}>
+      <div style={{ display: 'flex', gap: 4, padding: 4, background: 'var(--cinza)', borderRadius: 14 }}>{aba('entrar', 'Entrar')}{aba('criar', 'Criar conta')}</div>
       <label class="campo"><span>E-mail</span><input type="email" required autoComplete="email" value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} placeholder="voce@email.com" /></label>
-      <label class="campo"><span>Como quer ser chamado? <span class="mudo" style={{ fontWeight: 400 }}>(só no primeiro acesso)</span></span><input value={nome} autoComplete="given-name" onInput={(e) => setNome((e.target as HTMLInputElement).value)} placeholder="Seu nome" /></label>
-      <button class="btn" disabled={ocupado}>{ocupado ? 'Enviando…' : 'Receber link de acesso'}</button>
-      <ul class="peq mudo" style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 4 }}>
-        <li>Não tem senha: você recebe um link por e-mail e toca nele para entrar.</li>
-        <li>É só uma vez em cada aparelho. Depois o Tômpero lembra de você.</li>
-      </ul>
+      {modo === 'criar' && <label class="campo"><span>Como quer ser chamado?</span><input value={nome} autoComplete="given-name" onInput={(e) => setNome((e.target as HTMLInputElement).value)} placeholder="Seu nome" /></label>}
+      <CampoSenha rotulo="Senha" valor={senha} onInput={setSenha} novo={modo === 'criar'} />
+      {modo === 'criar' && <>
+        <span class="peq mudo" style={{ marginTop: -8 }}>Pelo menos 8 caracteres, com letras e números.</span>
+        <CampoSenha rotulo="Repita a senha" valor={senha2} onInput={setSenha2} novo />
+        <label class="check" style={{ borderBottom: 0, alignItems: 'flex-start' }}>
+          <input type="checkbox" checked={aceite} onChange={(e) => setAceite((e.target as HTMLInputElement).checked)} style={{ marginTop: 2 }} />
+          <span class="peq">Li e concordo com o <a href="#/privacidade">aviso de privacidade</a>: o Tômpero guarda meu nome, e-mail e o que eu cadastrar para sincronizar entre aparelhos.</span>
+        </label>
+      </>}
+      <button class="btn" disabled={ocupado}>{ocupado ? 'Aguarde…' : modo === 'criar' ? 'Criar conta' : 'Entrar'}</button>
+      {modo === 'entrar' && <button type="button" class="btn txt" onClick={() => setEsqueci(!esqueci)}>Esqueci a senha</button>}
+      {esqueci && modo === 'entrar' && <p class="peq mudo" style={{ margin: 0 }}>Se você estiver conectado em outro aparelho, troque a senha em Perfil. Se não, fale com o responsável pelo app para redefinir.</p>}
+      <p class="peq mudo" style={{ margin: 0 }}>Você entra uma vez em cada aparelho; depois o Tômpero lembra de você.</p>
     </form>}
-
-    {temNuvem && etapa === 2 && <section class="card pad" style={{ display: 'flex', flexDirection: 'column', gap: 14 }} aria-live="polite">
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div style={{ width: 48, height: 48, borderRadius: 14, background: 'var(--pri-suave)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icone n="chat" s={24} cor="var(--pri)" /></div>
-        <div><h2 style={{ fontSize: 18 }}>Confira seu e-mail</h2><div class="peq mudo">Enviamos o link para {email}</div></div>
-      </div>
-      <div style={{ background: 'var(--fundo)', borderRadius: 12, padding: 12, display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14 }}>
-        <div><span class="mudo">De:</span> <strong>Supabase</strong> ({REMETENTE})</div>
-        <div><span class="mudo">Assunto:</span> <strong>Your sign-in link</strong></div>
-        <div class="peq mudo">O e-mail vem em inglês porque é enviado pelo serviço de login que o Tômpero usa.</div>
-      </div>
-      <ol class="peq" style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 4 }}>
-        <li>Abra o e-mail <strong>neste aparelho</strong>.</li>
-        <li>Toque em <strong>“Sign in”</strong>. O Tômpero abre já conectado.</li>
-        <li>Não chegou em alguns minutos? Olhe o spam ou lixo eletrônico.</li>
-      </ol>
-      <button class="btn ghost" disabled={ocupado || espera > 0} onClick={() => enviar()}>{espera > 0 ? `Reenviar link em ${espera}s` : ocupado ? 'Enviando…' : 'Reenviar link'}</button>
-      <button class="btn txt" onClick={() => { setEtapa(1); setErro(''); }}>Usar outro e-mail</button>
-    </section>}
-
     {erro && <p class="aviso" role="alert" style={{ margin: 0 }}>{erro}</p>}
+    {info && <p class="aviso" role="status" style={{ margin: 0 }}>{info}</p>}
     <button class="btn ghost" onClick={() => { usarSemConta(); ir('/'); }}>Usar sem conta (só neste aparelho)</button>
+    <a href="#/privacidade" class="peq" style={{ textAlign: 'center' }}>Aviso de privacidade</a>
   </main>;
 }

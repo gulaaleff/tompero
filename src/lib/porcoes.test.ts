@@ -92,3 +92,13 @@ import { nomeDeCompra } from './porcoes';
 describe('nome de compra', () => {
   it.each([['bacon em cubos', 'bacon'], ['tomates picados', 'tomates'], ['cebola em rodelas', 'cebola'], ['couve fatiada bem fina', 'couve'], ['carne-seca dessalgada', 'carne-seca'], ['queijo coalho ralado', 'queijo coalho']])('%s', (a, b) => expect(nomeDeCompra(a)).toBe(b));
 });
+
+import { problemaSenha } from './senha';
+describe('regra de senha', () => {
+  it('exige 8+ com letras e números', () => {
+    expect(problemaSenha('abc123')).not.toBeNull();
+    expect(problemaSenha('abcdefgh')).not.toBeNull();
+    expect(problemaSenha('12345678')).not.toBeNull();
+    expect(problemaSenha('tempero2026')).toBeNull();
+  });
+});

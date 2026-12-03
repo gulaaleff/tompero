@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import { Icone } from '../components/Icone';
-import { Topo } from '../components/ui';
+import { Topo, Folha } from '../components/ui';
+import { CampoSenha } from './Entrar';
+import { problemaSenha, traduzirErroAuth } from '../lib/senha';
 import { useLive, usePerfil, useSessao, ir, avisar } from '../lib/hooks';
 import { db, salvar } from '../lib/db';
 import { sb, temNuvem } from '../lib/supabase';
@@ -19,6 +21,8 @@ export function Perfil() {
   const aj = useLive(() => db.config.get('ajustes'), []);
   const [nome, setNome] = useState('');
   const [sync, setSync] = useState<EstadoSync>();
+  const [trocar, setTrocar] = useState(false);
+  const [ns, setNs] = useState(''); const [ns2, setNs2] = useState(''); const [erroS, setErroS] = useState('');
   useEffect(() => onSync(setSync), []);
   useEffect(() => { setNome(perfil?.nome ?? ''); }, [perfil?.nome]);
   const p: TPerfil = perfil ?? { id: 'perfil', nome: '', alteradoEm: 0 };
@@ -72,7 +76,22 @@ export function Perfil() {
       <button class="check" style={{ width: '100%', border: 0, background: 'transparent', textAlign: 'left' }} onClick={exportar}><Icone n="copy" /><span style={{ flex: 1 }}><span style={{ display: 'block', fontWeight: 600 }}>Exportar backup</span><span class="peq mudo">{ultimoBk ? `Último em ${new Date(ultimoBk).toLocaleDateString('pt-BR')}` : 'Arquivo com receitas, fotos e listas'}</span></span></button>
       <label class="check" style={{ borderBottom: 0 }}><Icone n="plus" /><span style={{ flex: 1 }}><span style={{ display: 'block', fontWeight: 600 }}>Importar backup</span><span class="peq mudo">Junta com o que já existe</span></span><input type="file" accept="application/json,.json" class="sr" onChange={async (e) => { const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return; try { const n = await importar(f); avisar(`${n} receitas importadas`); sincronizar(); } catch (err: any) { avisar(err.message); } }} /></label>
     </section>
+    {temNuvem && sessao && <button class="btn ghost" onClick={() => { setTrocar(true); setErroS(''); setNs(''); setNs2(''); }}>Trocar senha</button>}
     {temNuvem && sessao && <button class="btn ghost" onClick={sair}>Sair da conta</button>}
+    <a href="#/privacidade" class="peq" style={{ textAlign: 'center' }}>Aviso de privacidade</a>
+    <Folha aberta={trocar} fechar={() => setTrocar(false)} titulo="Trocar senha">
+      <CampoSenha rotulo="Nova senha" valor={ns} onInput={setNs} novo />
+      <CampoSenha rotulo="Repita a nova senha" valor={ns2} onInput={setNs2} novo />
+      <span class="peq mudo">Pelo menos 8 caracteres, com letras e números.</span>
+      {erroS && <p class="aviso" role="alert" style={{ margin: 0 }}>{erroS}</p>}
+      <button class="btn" onClick={async () => {
+        const p = problemaSenha(ns); if (p) { setErroS(p); return; }
+        if (ns !== ns2) { setErroS('As senhas não conferem.'); return; }
+        const { error } = await sb!.auth.updateUser({ password: ns });
+        if (error) { setErroS(traduzirErroAuth(error.message)); return; }
+        setTrocar(false); avisar('Senha alterada');
+      }}>Salvar nova senha</button>
+    </Folha>
     <button class="btn perigo" style={{ alignSelf: 'center' }} onClick={excluir}>Excluir conta e todos os dados</button>
     <p class="peq mudo" style={{ textAlign: 'center', margin: 0 }}>Tômpero · versão {__VERSAO__}</p>
   </main>;
