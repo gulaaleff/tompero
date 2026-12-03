@@ -1,122 +1,124 @@
 <p align="center">
-  <img src="public/icons/logo.svg" width="88" alt="Ícone do Tômpero: colher de pau formando a letra T">
+  <img src="public/icons/logo.svg" width="88" alt="Tômpero icon: a wooden spoon shaped like the letter T">
 </p>
 
 <h1 align="center">Tômpero</h1>
 
 <p align="center">
-  Caderno de receitas que calcula as porções e monta a lista de compras.<br>
-  <a href="https://gulaaleff.github.io/tompero/"><strong>Abrir o app → gulaaleff.github.io/tompero</strong></a>
+  A recipe notebook that scales servings and builds your shopping list.<br>
+  <a href="https://gulaaleff.github.io/tompero/"><strong>Open the app → gulaaleff.github.io/tompero</strong></a>
 </p>
 
 ---
 
-## O que é
+## What it is
 
-O Tômpero junta num só lugar as receitas que você já fez, as que quer fazer e as compras para cozinhar. Você informa quantas pessoas vão comer e se é uma refeição ou uma festa, e o app ajusta as quantidades e gera a lista do mercado. Para um evento com vários pratos, a lista sai consolidada: a cebola do vinagrete e a da farofa viram um item só.
+Tômpero keeps in one place the recipes you have cooked, the ones you want to try, and what you need to buy to make them. Tell it how many people are eating and whether it is a regular meal or a party, and it adjusts the quantities and generates the shopping list. For an event with several dishes, the list is merged: the onion in the salsa and the onion in the farofa become a single item.
 
-Funciona no navegador e pode ser instalado no celular como aplicativo, inclusive sem internet para o que já está salvo.
+It runs in the browser and can be installed on a phone as an app, working offline for everything already saved.
 
-## O que dá para fazer
+The interface is in Brazilian Portuguese.
 
-| Área | Para quê |
+## Features
+
+| Area | What it does |
 | --- | --- |
-| **Explorar** | Encontrar receitas por tipo de prato, país ou ingrediente. Busca primeiro na base do app e, se não achar, no TheMealDB, já traduzindo e convertendo as medidas. |
-| **Caderno** | Guardar receitas, marcar "já fiz" com nota e observações, editar tudo e cadastrar receitas próprias. |
-| **Favoritos** | Organizar as favoritas em coleções (Natal, Churrasco, Rápidas…). |
-| **Ficha da receita** | Fotos próprias (ou uma foto de exemplo com crédito), modo cozinhar passo a passo com a tela sempre ligada. |
-| **Porções** | Recalcular a receita para o número de adultos e crianças, considerando o tipo de refeição. |
-| **Banquete** | Montar o cardápio de um evento e gerar uma lista de compras única. |
-| **Feira** | Lista agrupada por seção do mercado, com itens marcados e "já tenho em casa". |
-| **Compartilhar** | Enviar receita ou lista como texto para o WhatsApp ou por link, que abre sem precisar de conta. |
-| **Conta** | Entrar com o e-mail, sem senha, e ver o mesmo caderno em qualquer aparelho. |
+| **Explore** | Find recipes by dish type, country or ingredient. Searches the app's own collection first and, if nothing is found, TheMealDB, translating the recipe and converting measurements on import. |
+| **Notebook** | Save recipes, mark them as cooked with a rating and notes, edit everything, and add your own. |
+| **Favorites** | Organize favorites into collections (Christmas, Barbecue, Quick meals…). |
+| **Recipe page** | Your own photos (or a credited sample photo), plus a step-by-step cooking mode that keeps the screen awake. |
+| **Servings** | Rescale a recipe for a number of adults and children, taking the type of meal into account. |
+| **Events** | Plan the menu for a gathering and get one combined shopping list. |
+| **Shopping list** | Grouped by store section, with checked items and an "already have it" option. |
+| **Sharing** | Send a recipe or list as WhatsApp-ready text, or as a read-only link that opens without an account. |
+| **Account** | Sign in with your email (no password) and see the same notebook on any device. |
 
-## Como as porções são calculadas
+## How servings are calculated
 
 ```
-fator = (adultos + 0,5 × crianças) × fator de contexto ÷ rendimento da receita
+factor = (adults + 0.5 × children) × context factor ÷ recipe yield
 ```
 
-O fator de contexto diminui a porção quando o prato divide a mesa com outras comidas:
+The context factor reduces the portion when a dish shares the table with other food:
 
-| Contexto | Principal | Acompanhamento | Entrada | Sobremesa | Petisco |
+| Context | Main | Side | Starter | Dessert | Snack |
 | --- | --- | --- | --- | --- | --- |
-| Só este prato | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 |
-| Com acompanhamentos | 0,8 | 0,5 | 0,4 | 1,0 | 0,5 |
-| Festa com 1 a 3 outras comidas | 0,6 | 0,4 | 0,3 | 0,6 | 0,5 |
-| Festa com 4 ou mais | 0,4 | 0,3 | 0,25 | 0,5 | 0,35 |
+| This dish only | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
+| With side dishes | 0.8 | 0.5 | 0.4 | 1.0 | 0.5 |
+| Party with 1 to 3 other dishes | 0.6 | 0.4 | 0.3 | 0.6 | 0.5 |
+| Party with 4 or more | 0.4 | 0.3 | 0.25 | 0.5 | 0.35 |
 
-Todos os valores podem ser ajustados no app (Perfil › Ajustes de porções). Na lista de compras, itens contados (ovos, latas) são arredondados para cima, gramas e mililitros vão para múltiplos de 10, e volume nunca é convertido em peso.
+All values can be changed in the app (Profile › Serving settings). On the shopping list, counted items (eggs, cans) are rounded up, grams and milliliters are rounded to multiples of 10, and volume is never converted to weight.
 
-**Exemplo:** moqueca que rende 4 porções, para 12 adultos e 4 crianças, numa festa com mais 3 pratos → (12 + 0,5 × 4) × 0,6 ÷ 4 = **2,1**. Um quilo de peixe vira 2,1 kg.
+**Example:** a moqueca that serves 4, cooked for 12 adults and 4 children at a party with 3 other dishes → (12 + 0.5 × 4) × 0.6 ÷ 4 = **2.1**. One kilo of fish becomes 2.1 kg.
 
-## De onde vêm as receitas
+## Where recipes come from
 
-1. **Seu caderno**
-2. **Base do Tômpero:** receitas escritas para o projeto, em português, com medidas já em gramas e mililitros
-3. **[TheMealDB](https://www.themealdb.com/):** só quando nada é encontrado nas anteriores. A receita é traduzida (via [MyMemory](https://mymemory.translated.net/)), as medidas são convertidas, e ela passa a fazer parte da base para a próxima busca.
+1. **Your notebook**
+2. **Tômpero collection:** recipes written for the project, in Portuguese, with metric measurements
+3. **[TheMealDB](https://www.themealdb.com/):** only when nothing is found above. The recipe is translated (via [MyMemory](https://mymemory.translated.net/)), measurements are converted, and it joins the collection for future searches.
 
-Sem foto própria, a receita mostra uma foto do [Wikimedia Commons](https://commons.wikimedia.org/) com o crédito do autor.
+Recipes without your own photo show a sample from [Wikimedia Commons](https://commons.wikimedia.org/), credited to its author.
 
-## Privacidade
+## Privacy
 
-- Cada conta só enxerga os próprios dados (regras de acesso por linha no banco).
-- Links compartilhados são só de leitura e podem ser desativados no Perfil.
-- Não há rastreamento nem análise de uso.
-- Dá para exportar um backup completo e excluir a conta com todos os dados.
+- Each account can only see its own data (row-level security in the database).
+- Shared links are read-only and can be turned off in your profile.
+- No tracking or analytics.
+- You can export a full backup and delete your account with all its data.
 
-## Tecnologia
+## Tech stack
 
-| Parte | Escolha |
+| Part | Choice |
 | --- | --- |
-| Interface | [Preact](https://preactjs.com/) + TypeScript, empacotado com [Vite](https://vite.dev/) |
-| Dados no aparelho | IndexedDB com [Dexie](https://dexie.org/), para funcionar offline |
-| Conta, banco e fotos | [Supabase](https://supabase.com/) (plano gratuito) |
-| Instalação e offline | Service worker com [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) |
-| Publicação | GitHub Actions → [GitHub Pages](https://gulaaleff.github.io/tompero/) |
-| Testes | [Vitest](https://vitest.dev/), cobrindo o cálculo de porções e o conversor de medidas |
+| UI | [Preact](https://preactjs.com/) + TypeScript, bundled with [Vite](https://vite.dev/) |
+| On-device data | IndexedDB via [Dexie](https://dexie.org/), for offline use |
+| Accounts, database, photos | [Supabase](https://supabase.com/) (free tier) |
+| Install and offline | Service worker via [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) |
+| Hosting | GitHub Actions → [GitHub Pages](https://gulaaleff.github.io/tompero/) |
+| Tests | [Vitest](https://vitest.dev/), covering serving math and measurement conversion |
 
-## Rodar no computador
+## Running locally
 
-Precisa do Node.js 22.
+Requires Node.js 22.
 
 ```bash
 npm install
 npm run dev     # http://localhost:5173
-npm test        # testes
-npm run build   # versão de produção em dist/
+npm test        # tests
+npm run build   # production build in dist/
 ```
 
-Por padrão o app usa o projeto Supabase do Tômpero. Para apontar para outro projeto, copie `.env.example` para `.env.local` e preencha a URL e a chave pública. Para rodar só com dados locais, use `VITE_SEM_NUVEM=1`.
+By default the app uses Tômpero's Supabase project. To point it at another project, copy `.env.example` to `.env.local` and fill in the URL and publishable key. To run with local data only, set `VITE_SEM_NUVEM=1`.
 
-## Publicação
+## Deployment
 
-Cada push na branch `main` roda os testes, gera a versão de produção e publica no GitHub Pages (`.github/workflows/deploy.yml`).
+Every push to `main` runs the tests, builds the app and publishes it to GitHub Pages (`.github/workflows/deploy.yml`).
 
-**Para montar um ambiente novo do zero:**
+**Setting up a new environment from scratch:**
 
-1. Crie um projeto no Supabase e rode `supabase/schema.sql` no SQL Editor.
-2. Em *Authentication › URL Configuration*, coloque o endereço do site em *Site URL* e em *Redirect URLs* (com `**` no fim).
-3. No GitHub, em *Settings › Pages*, escolha a origem *GitHub Actions*.
-4. Se usar outro projeto Supabase, crie as variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` em *Settings › Secrets and variables › Actions › Variables*.
+1. Create a Supabase project and run `supabase/schema.sql` in the SQL Editor.
+2. Under *Authentication › URL Configuration*, set the site address as *Site URL* and add it to *Redirect URLs* (ending in `**`).
+3. On GitHub, under *Settings › Pages*, set the source to *GitHub Actions*.
+4. If using a different Supabase project, add the `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` variables under *Settings › Secrets and variables › Actions › Variables*.
 
-O login usa o link de acesso que o Supabase envia por e-mail. Com um servidor de e-mail próprio (SMTP), dá para incluir `{{ .Token }}` no modelo *Magic link or OTP*, e o app passa a aceitar também o código.
+Sign-in uses the magic link Supabase emails to the user. With a custom SMTP server you can add `{{ .Token }}` to the *Magic link or OTP* template, and the app will also accept the one-time code.
 
-## Estrutura
+## Project structure
 
 ```
 src/
-  lib/porcoes.ts      cálculo de porções, arredondamento, conversão e lista consolidada
-  lib/medidas.ts      conversão de medidas do TheMealDB (cup, tbsp, oz…) para métrico
-  lib/catalogo.ts     busca em camadas, importação e foto de exemplo
-  lib/sync.ts         sincronização entre o aparelho e o Supabase
-  screens/            telas do app
-public/data/receitas.json   base de receitas do Tômpero
-supabase/schema.sql         tabelas, regras de acesso e armazenamento de fotos
+  lib/porcoes.ts      serving factor, rounding, unit conversion, merged shopping list
+  lib/medidas.ts      converts TheMealDB measurements (cup, tbsp, oz…) to metric
+  lib/catalogo.ts     layered search, import and sample photos
+  lib/sync.ts         sync between the device and Supabase
+  screens/            app screens
+public/data/receitas.json   Tômpero recipe collection
+supabase/schema.sql         tables, access rules and photo storage
 ```
 
-## Créditos
+## Credits
 
-- Receitas importadas: [TheMealDB](https://www.themealdb.com/), com link para a fonte em cada receita.
-- Fotos de exemplo: [Wikimedia Commons](https://commons.wikimedia.org/), com autor e licença na própria foto.
-- O nome brinca com o jeito do chef Érick Jacquin falar "tempero". O projeto não tem relação com ele nem com o MasterChef.
+- Imported recipes: [TheMealDB](https://www.themealdb.com/), with a link to the source on each recipe.
+- Sample photos: [Wikimedia Commons](https://commons.wikimedia.org/), with author and license shown on the photo.
+- The name plays on how chef Érick Jacquin pronounces *tempero* (Portuguese for "seasoning"). The project is not affiliated with him or with MasterChef.
