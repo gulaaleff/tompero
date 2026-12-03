@@ -1,65 +1,75 @@
-import { useState } from 'preact/hooks';
-import { Logo, Marca } from '../components/Icone';
+import { useEffect, useState } from 'preact/hooks';
+import { Logo, Marca, Icone } from '../components/Icone';
 import { sb, temNuvem } from '../lib/supabase';
-import { salvar, db } from '../lib/db';
 import { ir } from '../lib/hooks';
-import { sincronizar } from '../lib/sync';
-import type { Perfil } from '../lib/types';
 
 export function usarSemConta() { localStorage.setItem('tompero:local', '1'); }
 
+const REMETENTE = 'noreply@mail.app.supabase.io';
+
 export function Entrar() {
   const [etapa, setEtapa] = useState<1 | 2>(1);
-  const [email, setEmail] = useState('');
-  const [codigo, setCodigo] = useState('');
+  const [email, setEmail] = useState(localStorage.getItem('tompero:ultimoEmail') ?? '');
   const [nome, setNome] = useState('');
   const [erro, setErro] = useState('');
   const [ocupado, setOcupado] = useState(false);
-  async function enviar(e: Event) {
-    e.preventDefault(); setErro('');
+  const [espera, setEspera] = useState(0);
+  useEffect(() => { if (espera <= 0) return; const t = setTimeout(() => setEspera(espera - 1), 1000); return () => clearTimeout(t); }, [espera]);
+
+  async function enviar(e?: Event) {
+    e?.preventDefault(); setErro('');
     if (!sb) return;
     setOcupado(true);
     if (nome.trim()) localStorage.setItem('tompero:nomePendente', nome.trim());
+    localStorage.setItem('tompero:ultimoEmail', email.trim());
     const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } });
     setOcupado(false);
-    if (error) setErro(error.message.includes('rate') ? 'Muitas tentativas seguidas. Espere um minuto e tente de novo.' : 'Não foi possível enviar o código. Confira o e-mail.');
-    else setEtapa(2);
+    if (error) {
+      const m = error.message.toLowerCase();
+      setErro(m.includes('rate') || m.includes('limit') || error.status === 429
+        ? 'Limite de envios atingido. Espere alguns minutos antes de pedir outro link.'
+        : m.includes('not authorized') || m.includes('not allowed')
+          ? 'Este e-mail ainda não está liberado para receber o link de acesso.'
+          : 'Não foi possível enviar o link. Confira o e-mail digitado.');
+    } else { setEtapa(2); setEspera(60); }
   }
-  async function confirmar(e: Event) {
-    e.preventDefault(); setErro('');
-    if (!sb) return;
-    setOcupado(true);
-    const { data, error } = await sb.auth.verifyOtp({ email: email.trim(), token: codigo.trim(), type: 'email' });
-    if (error || !data.session) { setOcupado(false); setErro('Código inválido ou vencido. Peça outro.'); return; }
-    localStorage.removeItem('tompero:local');
-    await sincronizar();
-    const p = (await db.config.get('perfil')) as Perfil | undefined;
-    const n = nome.trim() || p?.nome || (data.user?.user_metadata as any)?.nome || '';
-    if (!p || (nome.trim() && p.nome !== nome.trim())) await salvar('config', { id: 'perfil', nome: n, email: email.trim(), fotoId: p?.fotoId, alteradoEm: Date.now() } as Perfil);
-    if (nome.trim()) await sb.auth.updateUser({ data: { nome: nome.trim() } });
-    await sincronizar();
-    setOcupado(false);
-    ir('/');
-  }
+
   return <main class="tela sem-nav" style={{ gap: 18 }}>
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '40px 0 8px' }}>
       <Logo s={80} /><Marca tam={40} /><p class="mudo" style={{ margin: 0 }}>Falta tompero? Aqui não.</p>
     </div>
     {!temNuvem && <div class="aviso">A conta na nuvem ainda não foi configurada. Você pode usar o app normalmente; os dados ficam só neste aparelho.</div>}
+
     {temNuvem && etapa === 1 && <form class="card pad" style={{ display: 'flex', flexDirection: 'column', gap: 14 }} onSubmit={enviar}>
-      <div style={{ fontWeight: 600 }}>Entrar com seu e-mail</div>
+      <h2 style={{ fontSize: 18 }}>Entrar no Tômpero</h2>
       <label class="campo"><span>E-mail</span><input type="email" required autoComplete="email" value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} placeholder="voce@email.com" /></label>
-      <label class="campo"><span>Como quer ser chamado? <span class="mudo" style={{ fontWeight: 400 }}>(primeiro acesso)</span></span><input value={nome} autoComplete="given-name" onInput={(e) => setNome((e.target as HTMLInputElement).value)} placeholder="Seu nome" /></label>
-      <button class="btn" disabled={ocupado}>{ocupado ? 'Enviando…' : 'Enviar link de acesso'}</button>
-      <p class="peq mudo" style={{ margin: 0 }}>Sem senha: a cada acesso enviamos um link novo para o seu e-mail.</p>
+      <label class="campo"><span>Como quer ser chamado? <span class="mudo" style={{ fontWeight: 400 }}>(só no primeiro acesso)</span></span><input value={nome} autoComplete="given-name" onInput={(e) => setNome((e.target as HTMLInputElement).value)} placeholder="Seu nome" /></label>
+      <button class="btn" disabled={ocupado}>{ocupado ? 'Enviando…' : 'Receber link de acesso'}</button>
+      <ul class="peq mudo" style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <li>Não tem senha: você recebe um link por e-mail e toca nele para entrar.</li>
+        <li>É só uma vez em cada aparelho. Depois o Tômpero lembra de você.</li>
+      </ul>
     </form>}
-    {temNuvem && etapa === 2 && <form class="card pad" style={{ display: 'flex', flexDirection: 'column', gap: 14 }} onSubmit={confirmar}>
-      <div style={{ fontWeight: 600 }}>Link enviado para {email}</div>
-      <p class="peq" style={{ margin: 0 }}>Abra o e-mail <strong>neste aparelho</strong> e toque em “Sign in”. O Tômpero abre já conectado. Não chegou? Veja a caixa de spam.</p>
-      <label class="campo"><span>Ou digite o código, se o e-mail trouxer um</span><input inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,8}" maxLength={8} value={codigo} onInput={(e) => setCodigo((e.target as HTMLInputElement).value.replace(/\D/g, ''))} style={{ fontSize: 24, letterSpacing: 8, textAlign: 'center' }} /></label>
-      <button class="btn" disabled={ocupado || codigo.length < 6}>{ocupado ? 'Entrando…' : 'Entrar com código'}</button>
-      <button type="button" class="btn txt" onClick={() => { setEtapa(1); setCodigo(''); }}>Trocar e-mail ou reenviar</button>
-    </form>}
+
+    {temNuvem && etapa === 2 && <section class="card pad" style={{ display: 'flex', flexDirection: 'column', gap: 14 }} aria-live="polite">
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ width: 48, height: 48, borderRadius: 14, background: 'var(--pri-suave)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icone n="chat" s={24} cor="var(--pri)" /></div>
+        <div><h2 style={{ fontSize: 18 }}>Confira seu e-mail</h2><div class="peq mudo">Enviamos o link para {email}</div></div>
+      </div>
+      <div style={{ background: 'var(--fundo)', borderRadius: 12, padding: 12, display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14 }}>
+        <div><span class="mudo">De:</span> <strong>Supabase</strong> ({REMETENTE})</div>
+        <div><span class="mudo">Assunto:</span> <strong>Your sign-in link</strong></div>
+        <div class="peq mudo">O e-mail vem em inglês porque é enviado pelo serviço de login que o Tômpero usa.</div>
+      </div>
+      <ol class="peq" style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <li>Abra o e-mail <strong>neste aparelho</strong>.</li>
+        <li>Toque em <strong>“Sign in”</strong>. O Tômpero abre já conectado.</li>
+        <li>Não chegou em alguns minutos? Olhe o spam ou lixo eletrônico.</li>
+      </ol>
+      <button class="btn ghost" disabled={ocupado || espera > 0} onClick={() => enviar()}>{espera > 0 ? `Reenviar link em ${espera}s` : ocupado ? 'Enviando…' : 'Reenviar link'}</button>
+      <button class="btn txt" onClick={() => { setEtapa(1); setErro(''); }}>Usar outro e-mail</button>
+    </section>}
+
     {erro && <p class="aviso" role="alert" style={{ margin: 0 }}>{erro}</p>}
     <button class="btn ghost" onClick={() => { usarSemConta(); ir('/'); }}>Usar sem conta (só neste aparelho)</button>
   </main>;
