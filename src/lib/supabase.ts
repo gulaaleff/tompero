@@ -8,5 +8,15 @@ const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || PADRAO_
 const key = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || PADRAO_KEY;
 const desligado = import.meta.env.VITE_SEM_NUVEM === '1';
 
+// Link de "Esqueci a senha": marca antes de o cliente ler e limpar o endereço.
+// Fica na sessionStorage para sobreviver a um recarregamento (ex.: atualização do app).
+const CHAVE_REC = 'tompero:recuperacao';
+if (typeof location !== 'undefined' && /type=recovery/.test(location.hash)) sessionStorage.setItem(CHAVE_REC, String(Date.now()));
+export function emRecuperacao() {
+  const t = Number(sessionStorage.getItem(CHAVE_REC) || 0);
+  return t > 0 && Date.now() - t < 60 * 60 * 1000;
+}
+export function fimRecuperacao() { sessionStorage.removeItem(CHAVE_REC); }
+
 export const sb: SupabaseClient | null = !desligado && url && key ? createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' } }) : null;
 export const temNuvem = !!sb;

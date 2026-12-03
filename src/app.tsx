@@ -1,6 +1,6 @@
 import { useEffect } from 'preact/hooks';
 import { useRota, useSessao, ir } from './lib/hooks';
-import { temNuvem } from './lib/supabase';
+import { temNuvem, emRecuperacao } from './lib/supabase';
 import { Toast } from './components/ui';
 import { Bancada } from './screens/Bancada';
 import { Explorar } from './screens/Explorar';
@@ -49,6 +49,8 @@ export function App() {
   const publica = rota.startsWith('/s/') || rota.startsWith('/entrar') || rota.startsWith('/privacidade') || rota.startsWith('/nova-senha') || /access_token/.test(rota);
   const precisaEntrar = temNuvem && sessao === null && !local && !publica;
   useEffect(() => { if (precisaEntrar) ir('/entrar'); }, [precisaEntrar]);
-  if (temNuvem && sessao === undefined && !publica) return null;
+  if (temNuvem && sessao === undefined && !publica && !emRecuperacao()) return null;
+  // Entrou pelo link de nova senha: só libera o app depois de criar a senha
+  if (temNuvem && sessao && emRecuperacao()) return <><NovaSenha /><Toast /></>;
   return <><Tela rota={precisaEntrar ? '/entrar' : rota} key={rota} /><Toast /></>;
 }

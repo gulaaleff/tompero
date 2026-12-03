@@ -16,12 +16,12 @@ if (sb) {
   sb.auth.onAuthStateChange(async (ev, s) => {
     if (ev === 'PASSWORD_RECOVERY') {
       // Veio do link "Esqueci a senha": leva direto para criar a senha nova
+      sessionStorage.setItem('tompero:recuperacao', String(Date.now()));
       localStorage.removeItem('tompero:local');
       history.replaceState(null, '', location.pathname + '#/nova-senha');
       dispatchEvent(new HashChangeEvent('hashchange'));
-      return;
     }
-    if (ev === 'SIGNED_IN' && s) {
+    if ((ev === 'SIGNED_IN' || ev === 'PASSWORD_RECOVERY') && s) {
       localStorage.removeItem('tompero:local');
       if (/access_token|error_description/.test(location.hash)) history.replaceState(null, '', location.pathname + '#/');
       const pend = localStorage.getItem('tompero:nomePendente');

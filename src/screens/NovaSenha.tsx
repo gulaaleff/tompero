@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { Logo } from '../components/Icone';
-import { sb } from '../lib/supabase';
+import { sb, fimRecuperacao } from '../lib/supabase';
 import { ir, useSessao, avisar } from '../lib/hooks';
 import { problemaSenha, traduzirErroAuth } from '../lib/senha';
 import { CampoSenha } from './Entrar';
@@ -21,8 +21,9 @@ export function NovaSenha() {
     const { error } = await sb!.auth.updateUser({ password: s1 });
     setOcupado(false);
     if (error) { setErro(traduzirErroAuth(error.message)); return; }
+    fimRecuperacao();
     avisar('Senha nova salva');
-    ir('/');
+    ir(location.hash === '#/' ? '/?' : '/');
   }
 
   return <main class="tela sem-nav" style={{ gap: 18 }}>
@@ -30,7 +31,7 @@ export function NovaSenha() {
       <Logo s={64} /><h1 style={{ margin: 0 }}>Criar senha nova</h1>
     </div>
     {sessao === null && <p class="aviso">O link expirou ou já foi usado. Volte para a entrada e peça outro em “Esqueci a senha”.</p>}
-    {sessao === null && <button class="btn" onClick={() => ir('/entrar')}>Voltar para a entrada</button>}
+    {sessao === null && <button class="btn" onClick={() => { fimRecuperacao(); ir('/entrar'); }}>Voltar para a entrada</button>}
     {sessao && <form class="card pad" style={{ display: 'flex', flexDirection: 'column', gap: 14 }} onSubmit={salvar}>
       <p class="peq mudo" style={{ margin: 0 }}>Conta: {sessao.user.email}</p>
       <CampoSenha rotulo="Nova senha" valor={s1} onInput={setS1} novo />
